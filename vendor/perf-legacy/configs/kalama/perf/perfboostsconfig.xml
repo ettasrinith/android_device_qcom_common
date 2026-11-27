@@ -785,5 +785,10 @@
                        0x41000200, 1, 0x4303C000, 0xA6428, 0x43458000, 0x114900,
                        0x40C74000, 0xFF, 0x40408000, 0x63, 0x40CE0200, 0x0023000A" />
 
+        <!-- Expensive rendering (SF background blur), GPU_MIN_FREQ -->
+        <Config
+            Id="0x000010A5" Enable="true" Timeout="0" Target="kalama"
+            Resources="0x4280C000, 475" />
+
     </PerfBoost>
 </BoostConfigs>

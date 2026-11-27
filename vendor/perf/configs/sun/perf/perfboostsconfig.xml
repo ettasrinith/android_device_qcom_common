@@ -979,5 +979,10 @@
                        0x40808000, 600000, 0x40808200, 800000" />
 
 
+        <!-- Expensive rendering (SF background blur), GPU_MIN_FREQ -->
+        <Config
+            Id="0x000010A5" Enable="true" Timeout="0" Target="sun"
+            Resources="0x4280C000, 734" />
+
     </PerfBoost>
 </BoostConfigs>
