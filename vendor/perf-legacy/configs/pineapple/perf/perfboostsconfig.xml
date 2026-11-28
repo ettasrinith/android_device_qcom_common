@@ -51,8 +51,35 @@
         <!-- Type="1", main launch of 2sec -->
         <Config
            Id="0x00001081" Type="1" Enable="true" Timeout="2000" Target="cliffs"
-           Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
-                      0x40800000, 1401, 0x40800100, 1344, 0x40800200, 1651" />
+           Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                      0x40800000, 1286, 0x40800100, 1344, 0x40800200, 1651, 0x42C10000, 0x1, 
+                      0x41844000, 0xE3C88, 0x43458000, 0x148200, 0x5FC00000, 0x7f, 0x5FC08000, 0x3" />
+
+    <!--Camera Launch -->
+        <!-- MPCTLV3_MAX_FREQ_CLUSTER_LITTLE_CORE_0, 0XFFF -->
+        <!-- MPCTLV3_MIN_FREQ_CLUSTER_LITTLE_CORE_0, 0XFFF -->
+        <!-- MPCTLV3_MAX_FREQ_CLUSTER_BIG_CORE_0, 0XFFF -->
+        <!-- MPCTLV3_MIN_FREQ_CLUSTER_BIG_CORE_0, 0XFFF -->
+        <!-- MPCTLV3_MAX_FREQ_CLUSTER_PLUS_CORE_0, 0XFFF -->
+        <!-- MPCTLV3_MIN_FREQ_CLUSTER_PLUS_CORE_0, 0XFFF -->
+        <!-- MPCTLV3_MAX_FREQ_CLUSTER_TITANIUM_CORE_0, 0XFFF -->
+        <!-- MPCTLV3_MIN_FREQ_CLUSTER_TITANIUM_CORE_0 , 0XFFF -->
+        <!-- GPU - min pwrlevel 0 (freq 900 Mhz) -->
+        <!-- MPCTLV3_BUS_DCVS_LLCC_DDR_BOOST_FREQ, 4224000 -->
+        <!-- MPCTLV3_BUS_DCVS_LLCC_L3_BOOST_FREQ, 2035200 -->
+        <!-- MPCTLV3_BUS_DCVS_LLCC_LLCC_BOOST_FREQ, 1066000 -->
+        <!-- MPCTLV3_CPUCTL_TOPAPP_CPUSHARE,          4096 -->
+
+        <!-- Type="201", Camera App Launch Boost -->
+        <Config
+            Id="0x00001081" Type="201" Enable="true" Timeout="500" Target="pineapple"
+            Resources="0x40804100, 0XFFF, 0x40800100, 0XFFF,
+                       0x40804000, 0XFFF, 0x40800000, 0XFFF,
+                       0x40804200, 0XFFF, 0x40800200, 0XFFF,
+                       0x40804300, 0XFFF, 0x40800300, 0XFFF,
+                       0x42804000, 0x0, 0x43498000, 4224000,
+                       0x4349C000, 2035200, 0x434A0000, 1066000,
+                       0X43C20000, 4096" />
 
     <!--app lauch boost (disabling packing)-->
 
@@ -173,7 +200,7 @@
 
         <Config
             Id="0x00001081" Type="7" Enable="true" Timeout="2000" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
                        0x4080C000, 1708800, 0x4080C100, 1593600, 0x4080C200, 1766400,
                        0x40808000, 1190000, 0x40808100, 1113600, 0x40808200, 1209600,
                        0x42C10000, 0x1, 0x4303C000, 0xC3500, 0x41844000, 0xE3C88, 0x43458000, 0x148200,
@@ -291,16 +318,48 @@
         <!-- SCHED_TASK_BOOST resource opcode, value-->
         <Config
            Id="0x00001081" Type="10" Enable="true" Timeout="2000" Target="cliffs"
-           Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
-                      0x4080C000, 1708800, 0x4080C100, 1593600, 0x4080C200, 1766400,
-                      0x40808000, 1190000, 0x40808100, 1113600, 0x40808200, 1209600,
-                      0x40C80000, 0x0" />
-
+           Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                      0x40800000, 1286, 0x40800100, 1344, 0x40800200, 1651, 0x40C80000, 0x0" />
     <!--app launch boost (attach application) -->
         <!-- SCHED_TASK_BOOST resource opcode, value-->
         <Config
             Id="0x00001081" Type="103" Enable="true" Timeout="2000" Target="pineapple,cliffs"
             Resources="0x40C80000, 0x0" />
+
+    <!--app resume boost-->
+        <!-- SCHEDBOOST resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ PRIME Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ PRIME Core resource opcode, value-->
+        <!-- CPUBW_MIN_FREQ resource opcode, value-->
+        <!-- POWER COLLAPSE resource opcode, value-->
+        <!-- STORAGE CLK SCALING resource opcode, value-->
+        <!-- LLCCBW resource opcode, value-->
+        <!-- L3 resource opcode, value-->
+        <!-- GPU DISABLE resource opcode, value-->
+        <Config
+            Id="0x00001082" Type="1" Enable="true" Timeout="400" Target="pineapple"
+            Resources="0x40C00000, 0x1, 0x40800000, 3148, 0x40800100, 2265, 0x40800200, 3302, 0x40804300, 2956, 0x41848000, 0x104410,
+                       0x41844000, 0x104410, 0x40400000, 0x1, 0x42C10000, 0x1, 0x43488000, 0x401640,
+                       0x43458000, 0x193138, 0x4281C000, 2000" />
+        <Config
+            Id="0x00001082" Type="2" Enable="true" Timeout="400" Target="pineapple"
+            Resources="0x40C00000, 0x1, 0x40800000, 3148, 0x40800100, 2265, 0x40800200, 3302, 0x40804300, 2956, 0x41818000, 0x104410,
+                       0x41844000, 0x104410, 0x40400000, 0x1, 0x42C10000, 0x1, 0x43488000, 0x401640,
+                       0x43458000, 0x193138, 0x4281C000, 2000" />
+
+
+        <Config
+            Id="0x00001082" Type="1" Enable="true" Timeout="800" Target="cliffs"
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                      0x40800000, 1286, 0x40800100, 1344, 0x40800200, 1651, 0x5FC00000, 0x7f" />
+        <Config
+            Id="0x00001082" Type="2" Enable="true" Timeout="800" Target="cliffs"
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                      0x40800000, 1401, 0x40800100, 1344, 0x40800200, 1651, 0x5FC00000, 0x7f" />
 
     <!--app attach launch base boost (LL app attach) -->
         <!-- SCHED_TASK_BOOST resource opcode, value-->
@@ -329,8 +388,8 @@
         <!-- CPUBOOST_MIN_FREQ PRIME Core resource opcode, value-->
         <Config
             Id="0x00001083" Enable="true" Timeout="400" Target="cliffs"
-            Resources="0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
-                       0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF" />
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                       0x40800000, 1286, 0x40800100, 1344, 0x40800200, 1651, 0x5FC00000, 0x7f, 0x5FC08000, 0x3" />
 
     <!--Exit app Animation boost -->
         <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
@@ -411,8 +470,8 @@
         <!-- Type="1", Vertical Scroll boost -->
         <Config
             Id="0x00001080" Type="1" Enable="true" Target="cliffs"
-            Resources="0x4303C000, 0xA6428, 0x40800000, 1190, 0x40800100, 1113, 0x40800200, 1094,
-                       0x40C00000, 2, 0x41848000, 0xE3C88" />
+            Resources="0x4303C000, 0xA6428, 0x40800000, 1593, 0x40800100, 1344, 0x40800200, 1651,
+                       0x40C00000, 2, 0x41848000, 0xE3C88, 0x5FC00000, 0x7f, 0x5FC0C000, 1, 0x5FC08000, 0x3" />
 
         <!-- CPUBW_MIN_FREQ resource opcode, value-->
         <!-- CPUBOOST_MIN_FREQ BIG CORE resource opcode, value -->
@@ -541,8 +600,8 @@
         <!-- CPU_LLCC_BW_MAX_FREQ_V2 resource opcode, value-->
 
         <Config
-            Id="0x00001080" Type="4" Enable="true" Timeout="80" Target="cliffs"
-            Resources="0x4303C000, 0xA6428, 0x4080C000, 1190000, 0x4080C100, 1113000, 0x4080C200, 1094000,
+            Id="0x00001080" Type="4" Enable="true" Timeout="115" Target="cliffs"
+            Resources="0x4303C000, 0xA6428, 0x4080C000, 1593000, 0x4080C100, 1344000, 0x4080C200, 1459000,
                        0x40808000, 787000, 0x40808100, 787000, 0x40808200, 787000,
                        0x40C00000, 2, 0x41848000, 0xE3C88" />
 
@@ -638,7 +697,7 @@
         <!-- Type="", MTP boost -->
         <Config
             Id="0x00001086" Enable="true" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
                        0x40800000, 1401, 0x40800100, 1363, 0x40800200, 1459, 0x42C10000, 0x1" />
 
     <!--Drag boost-->
@@ -766,8 +825,8 @@
         <!-- Type="", Package Install boost -->
         <Config
             Id="0x00001088" Enable="true" Target="cliffs"
-            Resources="0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF, 0x40800000, 0xFFF,
-                       0x40800100, 0xFFF, 0x40800200, 0xFFF, 0x40CA0000, 0, 0x40C00000, 2,
+            Resources="0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800, 0x40800000, 1286,
+                       0x40800100, 1344, 0x40800200, 1651, 0x40CA0000, 0, 0x40C00000, 2,
                        0x40CCC000, 0" />
 
     <!--Rotation latency boost-->
@@ -798,8 +857,8 @@
         <!-- Type="", Rotation latency boost -->
         <Config
             Id="0x00001089" Enable="true" Timeout="1500" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
-                       0x40800000,0xFFF, 0x40800100,0xFFF, 0x40800200,0xFFF" />
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                       0x40800000, 1286, 0x40800100, 1344, 0x40800200, 1651" />
 
     <!--Rotation animation boost-->
         <!-- CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value-->
@@ -1782,6 +1841,133 @@
                        0x4080C300, 1300000, 0x40C00000, 0x2, 0x43458000, 0x114900, 0x40C74000, 0xFF, 0x40408000, 0x63,
                        0x41000000, 3, 0x40C78000, 0, 0x40C7C000, 0, 0x41000200, 1, 0x40CE0200, 0x0023000A,
                        0x40808000, 600000, 0x40808100, 1100000, 0x40808200, 800000, 0x40808300, 600000" />
+
+    <!-- XIAOMI PERF MISC BOOST-->
+        <!-- SCHEDBOOST resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ TITANIUM Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ TITANIUM Core resource opcode, value-->
+        <!-- GPU_MIN_POWER_LEVEL opcode, value-->
+        <!-- GPU_MAX_POWER_LEVEL opcode, value-->
+        <!-- PULL DOWN STATUS BAR-->
+        <Config
+            Id="0x000011A0" Type="1" Enable="true" Timeout="500" Target="pineapple"
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804300, 0xFFF,
+                       0x40800000, 1708, 0x40800100, 2035, 0x40800300, 1708,
+                       0x42804000, 0x0, 0X42808000, 0x0" />
+
+        <Config
+            Id="0x000011A0" Type="1" Enable="true" Timeout="500" Target="cliffs"
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                       0x40800000, 2073, 0x40800100, 1593, 0x40800200, 1900,
+                       0x42804000, 0x0, 0X42808000, 0x0" />
+
+        <!-- SCHEDBOOST resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ TITANIUM Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ TITANIUM Core resource opcode, value-->
+        <!-- GPU_MIN_POWER_LEVEL opcode, value-->
+        <!-- GPU_MAX_POWER_LEVEL opcode, value-->
+        <!-- UNLOCK SCREEN -->
+        <Config
+            Id="0x000011A0" Type="2" Enable="true" Timeout="500" Target="pineapple"
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804300, 0xFFF,
+                       0x40800000, 1708, 0x40800100, 2035, 0x40800300, 1708,
+                       0x42804000, 0x5, 0X42808000, 0x0" />
+
+        <Config
+            Id="0x000011A0" Type="2" Enable="true" Timeout="500" Target="cliffs"
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                       0x40800000, 2073, 0x40800100, 1593, 0x40800200, 1900,
+                       0x42804000, 0x0, 0X42808000, 0x0" />
+
+        <!-- SCHEDBOOST resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ TITANIUM Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ TITANIUM Core resource opcode, value-->
+        <!-- GPU_MIN_POWER_LEVEL opcode, value-->
+        <!-- GPU_MAX_POWER_LEVEL opcode, value-->
+        <!-- LANDSCAPE TO RECNT TASK -->
+        <Config
+            Id="0x000011A0" Type="10" Enable="true" Timeout="500" Target="pineapple"
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804300, 0xFFF,
+                       0x40800000, 2342, 0x40800100, 2035, 0x40800300, 2342,
+                       0x42804000, 0x0, 0X42808000, 0x0" />
+
+        <Config
+            Id="0x000011A0" Type="10" Enable="true" Timeout="500" Target="cliffs"
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                       0x40800000, 2073, 0x40800100, 1593, 0x40800200, 1900,
+                       0x42804000, 0x0, 0X42808000, 0x0" />
+
+        <!-- SCHEDBOOST resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ TITANIUM Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ TITANIUM Core resource opcode, value-->
+        <!-- GPU_MIN_POWER_LEVEL opcode, value-->
+        <!-- GPU_MAX_POWER_LEVEL opcode, value-->
+        <!-- GESTURE ANIMATION -->
+        <Config
+            Id="0x000011A0" Type="11" Enable="true" Timeout="500" Target="pineapple"
+            Resources="0x40C00000, 0x1, 0x40804000, 2707, 0x40804100, 2035, 0x40804300, 2707,
+                       0x40800000, 1497, 0x40800100, 2035, 0x40800300, 1497,
+                       0x42804000, 0x5, 0X42808000, 0x0" />
+
+
+        <Config
+            Id="0x000011A0" Type="11" Enable="true" Timeout="500" Target="cliffs"
+            Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                       0x40800000, 2073, 0x40800100, 1593, 0x40800200, 1900,
+                       0x42804000, 0x0, 0X42808000, 0x0" />
+
+        <!-- Slide on the lock screen -->
+        <!-- GPU_MIN_POWER_LEVEL opcode, value-->
+        <!-- GPU_MAX_POWER_LEVEL opcode, value-->
+        <Config
+            Id="0x000011A0" Type="12" Enable="true" Timeout="100" Target="pineapple"
+            Resources="0x42804000, 0x7, 0X42808000, 0x0" />
+
+        <!--XiaoMi bluetooth boost-->
+        <!-- SCHEDBOOST resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MAX_FREQ PRIME Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ LITTLE Core resource opcode, value-->
+        <!-- CPUBOOST_MIN_FREQ PRIME Core resource opcode, value-->
+        <!-- CPUBW_MAX_FREQ resource opcode, value-->
+        <!-- CPUBW_MIN_FREQ resource opcode, value-->
+        <!-- POWER COLLAPSE resource opcode, value-->
+        <!-- STORAGE CLK SCALING resource opcode, value-->
+        <!-- LLCC DDR LAT CPU0 MIN FREQ resource opcode, value-->
+        <!-- L3 resource opcode, value-->
+        <!-- GPU DISABLE resource opcode, value-->
+        <!-- Type="1", bluetooth boost of 3sec-->
+        <Config
+                Id="0x000011C0" Type="1" Enable="true" Timeout="3000" Target="pineapple"
+                Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF, 0x40804300, 0xFFF,
+                           0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF, 0x40800300, 0xFFF, 0x41818000, 0xFF,
+                           0x41800000, 0xFF, 0x40400000, 0x1, 0x42C10000, 0x1, 0x43430100, 0x28C5,
+                           0x43400000, 0xFFFF, 0x4281C000, 2000" />
+
+        <Config
+                Id="0x000011C0" Type="1" Enable="true" Timeout="3000" Target="cliffs"
+                Resources="0x40C00000, 0x1, 0x40804000, 2572800, 0x40804100, 2016000, 0x40804200, 2668800,
+                           0x40800000, 1286, 0x40800100, 1344, 0x40800200, 1651, 0x41818000, 0xFF,
+                           0x41800000, 0xFF, 0x40400000, 0x1, 0x42C10000, 0x1, 0x43430100, 0x28C5,
+                           0x43400000, 0xFFFF, 0x4281C000, 2000" />
 
         <!-- MPCTLV3_SCHED_MIN_TASK_UTIL_FOR_COLOCATION, value -->
         <!-- MPCTLV3_SCHED_MIN_TASK_UTIL_FOR_BOOST, value -->
