@@ -2032,7 +2032,7 @@
 
         <!-- Expensive rendering (SF background blur), GPU_MIN_FREQ -->
         <Config
-            Id="0x000010A5" Enable="true" Timeout="0" Target="pineapple"
+            Id="0x000010A5" Enable="true" Timeout="5000" Target="cliffs"
             Resources="0x4280C000, 680" />
 
     </PerfBoost>
