@@ -2030,10 +2030,10 @@
                         0x40808000, 1497000, 0x40808100, 1017000, 0x40808200, 633000, 0x40C00000, 2,
                         0x4303C000, 0xA6428, 0x43480000, 0x114900, 0x41848000, 0xE3C88"/>
 
-        <!-- Expensive rendering (SF background blur), keep GPU 684MHz + CPU floor boost -->
+        <!-- Expensive rendering (SF background blur), GPU-only 684MHz -->
         <Config
             Id="0x000010A5" Enable="true" Timeout="5000" Target="cliffs"
-            Resources="0x4280C000, 680, 0x40800000, 1824, 0x40800100, 1478, 0x40800200, 1651" />
+            Resources="0x4280C000, 680" />
 
     </PerfBoost>
 </BoostConfigs>
