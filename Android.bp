@@ -2,6 +2,11 @@
 // SPDX-FileCopyrightText: Paranoid Android
 // SPDX-License-Identifier: Apache-2.0
 //
+cc_defaults {
+    name: "generated_kernel_header_defaults",
+    header_libs: ["generated_kernel_headers"],
+}
+
 cc_library_headers {
     name: "audio_kernel_headers",
     defaults: ["generated_kernel_header_defaults"],
